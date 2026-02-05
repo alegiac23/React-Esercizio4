@@ -41,3 +41,28 @@ export function Counter({ start, increment, decrement }: ValoreIniziale) {
     </div>
   );
 }
+
+// Consigli soluzione
+
+// Tipizzazione delle props:
+// È consigliato utilizzare "interface" al posto di "type" per la dichiarazione delle props, in linea con le best practice TypeScript. Questo migliora la leggibilità e l'estendibilità del codice.
+// Esempio: interface CounterProps { start: number; increment: number; decrement: number; }
+
+// Nomenclatura delle variabili e delle funzioni:
+// Il nome del setter dello stato (setcontatore) non è coerente con la convenzione inglese utilizzata per la variabile di stato (counter). Si raccomanda di usare setCounter sia per coerenza che per chiarezza.
+// Aggiornamento dello stato con useState:
+// Per garantire l’aggiornamento corretto del contatore anche in presenza di aggiornamenti asincroni, è preferibile utilizzare la funzione updater di useState. Questo vale sia nelle funzioni di incremento che di decremento:
+
+// setCounter((prev) => prev + increment); setCounter((prev) => prev - decrement);
+
+// Il commento inserito sul comportamento della funzione setter andrebbe chiarito meglio. Una formulazione consigliata:
+
+// // È preferibile utilizzare la funzione updater (es. prev => prev + 1) quando si aggiorna lo stato basandosi sul valore precedente, // per assicurarsi che l'aggiornamento sia consistente anche in caso di aggiornamenti accodati da React. // Approfondimento: https://react.dev/reference/react/useState#updating-state-based-on-the-previous-state
+
+// Gestione dei valori di incremento/decremento:
+// Non viene gestito il caso in cui increment o decrement siano valori non validi (es. minori o uguali a zero). Si consiglia di aggiungere un controllo sulle props o valori di default:
+
+// Esempio: const effectiveIncrement = increment > 0 ? increment : 1; const effectiveDecrement = decrement > 0 ? decrement : 1;
+
+// Struttura del progetto:
+// È consigliato rinominare il file in Counter.tsx: App.tsx solitamente funge da punto di ingresso dell'applicazione, mentre il componente Counter dovrebbe avere un file dedicato.
