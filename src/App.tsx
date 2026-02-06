@@ -8,8 +8,9 @@
 
 // Aggiungi un pulsante per decrementare e un pulsante per resettare al componente Counter. Il pulsante per decrementare dovrebbe decrementare il contatore della quantità passata come prop, e il pulsante per resettare dovrebbe riportare il contatore al valore iniziale passato come prop.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CounterDisplay } from "./CounterDisplay";
+import { Clock } from "./Clock";
 
 type ValoreIniziale = {
   start: number;
@@ -19,6 +20,12 @@ type ValoreIniziale = {
 
 export function Counter({ start, increment, decrement }: ValoreIniziale) {
   const [counter, setcontatore] = useState(start);
+
+  useEffect(() => {
+    console.log(`The Counter is now ${counter}`);
+  }, [counter]);
+
+  // Crea un componente Clock che renderizza l'ora corrente all'interno di un tag h2. Utilizza l'hook useEffect per aggiornare l'orario ogni secondo.
 
   function up() {
     setcontatore(counter + increment);
@@ -38,6 +45,8 @@ export function Counter({ start, increment, decrement }: ValoreIniziale) {
       <button onClick={up}>Incrementa</button>
       <button onClick={down}>Decrementa</button>
       <button onClick={reset}>Resetta</button>
+
+      <Clock />
     </div>
   );
 }
